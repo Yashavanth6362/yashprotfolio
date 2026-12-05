@@ -25,11 +25,18 @@ c=mix(c,uHor,smoothstep(.0,-.04,rd.y));gl_FragColor=vec4(c,1.);}`);
     this.hor = mix(mix([.03,.04,.09], [.62,.78,.92], day), [1,.55,.3], dusk*.6);
     const k = Math.min(1, Math.max(0, sy*5));
     this.sun = mix([1,.55,.3], [1,.95,.85], Math.min(1, Math.max(0, sy*2))).map(v => v*2.4*k);
-    const moon = Math.min(1, Math.max(0, -sy*3)); 
-    this.L = sy > -.02 ? d : d.map(v => -v);
-    this.col = sy > -.02 ? this.sun : [.08*moon,.1*moon,.2*moon];
-    this.amb = mix([.03,.04,.08], [.2,.27,.4], day);
-  },
+    
+  },const moon = Math.min(1, Math.max(0, -sy*3));
+
+this.col = sy > -.02
+  ? this.sun
+  : [.22*moon, .25*moon, .38*moon];
+
+this.amb = mix(
+  [.13, .15, .22],
+  [.2, .27, .4],
+  day
+);
   apply(P, cam) {
     const g = E.gl;
     g.uniform3fv(P.u('uL'), this.L); g.uniform3fv(P.u('uSun'), this.col); g.uniform3fv(P.u('uAmb'), this.amb);
